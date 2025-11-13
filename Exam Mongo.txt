@@ -1,0 +1,59 @@
+use patients_s123456
+switched to db patients_s123456
+patients_s123456 > 
+
+db.patients.insertMany([
+  {
+    PatientName: "Debbie",
+    PatientSurname: "Theart",
+    DateOfBirth: ISODate("1980-03-17")
+  },
+  {
+    PatientName: "Thomas",
+    PatientSurname: "Duncan",
+    DateOfBirth: ISODate("1976-08-12")
+  }
+])
+
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6915decff17ea3560863d332'),
+    '1': ObjectId('6915decff17ea3560863d333')
+  }
+}
+
+db.patients.find().pretty()
+{
+  "_id": {
+    "$oid": "691596fd79709cb223ea785d"
+  },
+  "PatientName": "Debbie",
+  "PatientSurname": "Theart",
+  "DateOfBirth": {
+    "$date": "1980-03-17T00:00:00.000Z"
+  }
+}
+
+{
+  "_id": {
+    "$oid": "691596fd79709cb223ea785e"
+  },
+  "PatientName": "Thomas",
+  "PatientSurname": "Duncan",
+  "DateOfBirth": {
+    "$date": "1976-08-12T00:00:00.000Z"
+  }
+}
+
+db.patients.find(
+  { DateOfBirth: { $gt: ISODate("1979-01-12") } }
+).pretty()
+
+{
+  _id: ObjectId('691596fd79709cb223ea785d'),
+  PatientName: 'Debbie',
+  PatientSurname: 'Theart',
+  DateOfBirth: 1980-03-17T00:00:00.000Z
+}
+
